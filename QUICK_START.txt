@@ -1,0 +1,204 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║         BLOOD PRESSURE MONITORING SYSTEM - QUICK START GUIDE         ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+🚀 HOW TO RUN THE APPLICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Simply double-click on "index.html" to open it in your default browser
+   OR
+2. Right-click "index.html" → Open With → Choose your browser
+
+✅ RECOMMENDED BROWSERS:
+   • Google Chrome
+   • Mozilla Firefox
+   • Microsoft Edge
+   • Safari
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 QUICK TUTORIAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: REGISTER YOUR FIRST PATIENT
+────────────────────────────────────
+1. Click "➕ Register" in the top navigation
+2. Fill in the patient information:
+   • Name: John Doe
+   • Address: 123 Main Street
+   • Age: 45
+   • Sex: Male
+   • Date: (today's date is pre-filled)
+   • Occupation: Engineer
+   • Phone: +12345678901234 (must be 14 digits)
+   • Systolic: 135
+   • Diastolic: 88
+
+3. Watch as the system automatically:
+   ✓ Calculates pressure status (Stage 1 Hypertension)
+   ✓ Calculates pulse pressure (47 mmHg)
+   ✓ Generates card number (CARD-2025-0001)
+
+4. Click "Register Patient"
+5. Success! You'll see a confirmation message
+
+STEP 2: VIEW THE DASHBOARD
+───────────────────────────
+1. Click "📊 Dashboard" in the navigation
+2. See your statistics:
+   • Total Patients: 1
+   • Charts showing BP distribution
+   • Recent patient list
+
+STEP 3: SEARCH FOR PATIENTS
+────────────────────────────
+1. Click "🔍 Search" in the navigation
+2. Type patient name, card number, or phone
+3. Use filters to narrow results
+4. Click "View" to see full details
+5. Click "Edit" to update information
+6. Click "Delete" to remove (with confirmation)
+
+STEP 4: BACKUP YOUR DATA
+─────────────────────────
+⚠️ IMPORTANT: Do this regularly!
+
+1. Click "⚙️ Settings" in the navigation
+2. Click "Export to CSV"
+3. Save the file to a safe location
+4. Keep multiple backups!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 BLOOD PRESSURE CATEGORIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🟢 NORMAL
+   Systolic < 120 AND Diastolic < 80
+
+🟡 ELEVATED
+   Systolic 120-129 AND Diastolic < 80
+
+🟠 STAGE 1 HYPERTENSION
+   Systolic 130-139 OR Diastolic 80-89
+
+🔴 STAGE 2 HYPERTENSION
+   Systolic ≥ 140 OR Diastolic ≥ 90
+
+🔵 HYPOTENSION
+   Systolic < 90 OR Diastolic < 60
+
+⚫ HYPERTENSIVE CRISIS
+   Systolic > 180 OR Diastolic > 120
+   ⚠️ REQUIRES IMMEDIATE MEDICAL ATTENTION!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⌨️ KEYBOARD SHORTCUTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ctrl + N  →  Open Register Patient form
+Ctrl + F  →  Open Search with focus
+Escape    →  Close modal windows
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ IMPORTANT WARNINGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. DATA STORAGE
+   • All data is stored in your browser
+   • Clearing browser data = LOSING ALL RECORDS
+   • Export regularly to prevent data loss!
+
+2. BACKUP STRATEGY
+   • Export to CSV weekly (minimum)
+   • Keep backups in multiple locations
+   • Test your backups by importing them
+
+3. PRIVACY
+   • Data never leaves your computer
+   • No internet connection needed
+   • Ensure HIPAA/GDPR compliance
+   • Don't use on public computers
+
+4. MEDICAL DISCLAIMER
+   • This is for RECORD-KEEPING ONLY
+   • NOT a diagnostic tool
+   • NOT a substitute for medical advice
+   • Always consult healthcare professionals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROBLEM: Data disappeared
+SOLUTION: Restore from your CSV backup file
+
+PROBLEM: Can't register patients
+SOLUTION: Check storage usage in Settings tab
+
+PROBLEM: Charts not showing
+SOLUTION: Register at least one patient first
+
+PROBLEM: Export not working
+SOLUTION: Check browser download permissions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 FILES INCLUDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ index.html       - Main application file (OPEN THIS)
+✓ styles.css       - All styling and design
+✓ app.js          - Complete application logic
+✓ README.md       - Detailed documentation
+✓ QUICK_START.txt - This file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 FEATURES AT A GLANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Patient Registration with auto card number generation
+✅ Real-time BP status calculation
+✅ Duplicate patient detection
+✅ Advanced search and filtering
+✅ Sortable patient table
+✅ Dashboard with statistics and charts
+✅ Patient details view with print option
+✅ Edit patient records
+✅ Delete with confirmation
+✅ Export data to CSV
+✅ Import data from CSV
+✅ Storage usage monitoring
+✅ Responsive design (works on mobile)
+✅ Keyboard shortcuts
+✅ High-risk patient alerts
+✅ Age group analysis
+✅ Gender distribution charts
+✅ Pressure status breakdown
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Read the complete README.md file for:
+• Detailed feature descriptions
+• Technical documentation
+• Data structure information
+• Advanced troubleshooting
+• Best practices
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 YOU'RE READY TO GO!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Double-click "index.html" to start using the system!
+
+Remember: BACKUP YOUR DATA REGULARLY! 💾
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

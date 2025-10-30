@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Pressure Monitoring System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">❤️</span>
+                    <span class="logo-text">BP Monitor Pro</span>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav" id="nav">
+                    <button class="nav-btn active" data-section="dashboard">📊 Dashboard</button>
+                    <button class="nav-btn" data-section="register">➕ Register</button>
+                    <button class="nav-btn" data-section="search">🔍 Search</button>
+                    <button class="nav-btn" data-section="statistics">📈 Statistics</button>
+                    <button class="nav-btn" data-section="settings">⚙️ Settings</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <h1>Dashboard</h1>
+                <div id="highRiskAlert" class="alert alert-danger" style="display: none;">
+                    ⚠️ <strong>High Risk Alert!</strong> <span id="highRiskCount">0</span> patient(s) require immediate attention
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Patients</div>
+                        <div class="stat-value" id="totalPatients">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Normal BP</div>
+                        <div class="stat-value" id="normalCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">High Risk</div>
+                        <div class="stat-value" id="highRiskDashCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Systolic</div>
+                        <div class="stat-value" id="avgSystolic">0</div>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Pressure Status Distribution</h3>
+                        <canvas id="statusChart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Age Group Distribution</h3>
+                        <canvas id="ageChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                <div class="recent-patients">
+                    <h3>Recent Registrations</h3>
+                    <div id="recentPatientsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="section">
+            <div class="container">
+                <h1>Register New Patient</h1>
+                <form id="patientForm" class="patient-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name <span class="required">*</span></label>
+                            <input type="text" id="name" maxlength="40" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Address <span class="required">*</span></label>
+                            <input type="text" id="address" maxlength="38" required>
+                            <span class="error-message" id="addressError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Age <span class="required">*</span></label>
+                            <input type="number" id="age" min="0" max="120" required>
+                            <span class="error-message" id="ageError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Sex <span class="required">*</span></label>
+                            <select id="sex" required>
+                                <option value="">Select...</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-message" id="sexError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Examination <span class="required">*</span></label>
+                            <input type="date" id="dateOfExam" required>
+                            <span class="error-message" id="dateOfExamError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Occupation</label>
+                            <input type="text" id="occupation" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" placeholder="+12345678901234" required>
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Systolic Pressure (mmHg) <span class="required">*</span></label>
+                            <input type="number" id="systolic" min="60" max="250" required>
+                            <span class="error-message" id="systolicError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Diastolic Pressure (mmHg) <span class="required">*</span></label>
+                            <input type="number" id="diastolic" min="40" max="150" required>
+                            <span class="error-message" id="diastolicError"></span>
+                        </div>
+                    </div>
+                    <div class="bp-status-display" id="bpStatusDisplay" style="display: none;">
+                        <div><strong>Pressure Status:</strong> <span class="badge" id="pressureStatusBadge"></span></div>
+                        <div><strong>Pulse Pressure:</strong> <span id="pulsePressureDisplay">0 mmHg</span></div>
+                    </div>
+                    <div id="duplicateWarning" class="alert alert-warning" style="display: none;">
+                        ⚠️ A patient with similar details already exists.
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="resetFormBtn">Reset</button>
+                        <button type="submit" class="btn btn-primary">Register Patient</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="search" class="section">
+            <div class="container">
+                <h1>Search Patients</h1>
+                <div class="search-filters">
+                    <input type="text" id="searchQuery" placeholder="Search by name, card number, or phone...">
+                    <select id="filterStatus">
+                        <option value="">All Statuses</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Elevated">Elevated</option>
+                        <option value="Stage 1 Hypertension">Stage 1 Hypertension</option>
+                        <option value="Stage 2 Hypertension">Stage 2 Hypertension</option>
+                        <option value="Hypotension">Hypotension</option>
+                        <option value="Hypertensive Crisis">Hypertensive Crisis</option>
+                    </select>
+                    <input type="date" id="filterDateFrom" placeholder="From">
+                    <input type="date" id="filterDateTo" placeholder="To">
+                    <button class="btn btn-secondary" id="clearFiltersBtn">Clear</button>
+                </div>
+                <div class="results-info">
+                    <span id="resultsCount">0 patients found</span>
+                    <select id="resultsPerPage">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="patients-table" id="patientsTable">
+                        <thead>
+                            <tr>
+                                <th data-sort="cardNumber">Card Number</th>
+                                <th data-sort="name">Name</th>
+                                <th data-sort="age">Age/Sex</th>
+                                <th data-sort="dateOfExam">Date</th>
+                                <th data-sort="systolic">BP</th>
+                                <th data-sort="pressureStatus">Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </section>
+
+        <section id="statistics" class="section">
+            <div class="container">
+                <h1>Statistics & Analytics</h1>
+                <div class="stats-detailed">
+                    <div class="stats-card">
+                        <h3>Overall Statistics</h3>
+                        <div id="overallStats"></div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Gender Distribution</h3>
+                        <canvas id="genderChart" width="300" height="300"></canvas>
+                    </div>
+                    <div class="stats-card full-width">
+                        <h3>Pressure Status Breakdown</h3>
+                        <div id="statusBreakdown"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="section">
+            <div class="container">
+                <h1>Data Management & Settings</h1>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Export Data</h3>
+                        <p>Download all patient records as CSV</p>
+                        <button class="btn btn-primary" id="exportDataBtn">Export to CSV</button>
+                        <div>Last backup: <span id="lastBackupDate">Never</span></div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Import Data</h3>
+                        <p>Upload CSV file to restore records</p>
+                        <input type="file" id="importFileInput" accept=".csv" style="display: none;">
+                        <button class="btn btn-primary" id="importDataBtn">Import from CSV</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Storage Information</h3>
+                        <div class="storage-bar">
+                            <div class="storage-bar-fill" id="storageBarFill"></div>
+                        </div>
+                        <div><span id="storageUsed">0 KB</span> / 5 MB</div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Clear All Data</h3>
+                        <p>⚠️ This will permanently delete all patient records</p>
+                        <button class="btn btn-danger" id="clearAllDataBtn">Clear All Data</button>
+                    </div>
+                </div>
+                <div class="disclaimer">
+                    <h3>⚠️ Important Disclaimers</h3>
+                    <ul>
+                        <li><strong>Data Storage:</strong> All data is stored locally in your browser. Clear browser data will delete all records.</li>
+                        <li><strong>Backup:</strong> Regularly export your data to prevent loss.</li>
+                        <li><strong>Medical Use:</strong> This system is for record-keeping only and not a substitute for professional medical advice.</li>
+                        <li><strong>Privacy:</strong> Ensure compliance with local healthcare data regulations.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+    <script src="hamburger.js"></script>
+</body>
+</html>

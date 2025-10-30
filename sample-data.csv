@@ -1,0 +1,11 @@
+Card Number,Name,Address,Age,Sex,Date,Occupation,Phone,Systolic,Diastolic,Pulse Pressure,Status
+CARD-2025-0001,John Smith,123 Main St,45,Male,2025-10-30,Engineer,+12345678901234,135,88,47,Stage 1 Hypertension
+CARD-2025-0002,Mary Johnson,456 Oak Ave,52,Female,2025-10-30,Teacher,+12345678901235,118,76,42,Normal
+CARD-2025-0003,Robert Williams,789 Pine Rd,68,Male,2025-10-29,Retired,+12345678901236,155,95,60,Stage 2 Hypertension
+CARD-2025-0004,Patricia Brown,321 Elm St,38,Female,2025-10-29,Nurse,+12345678901237,125,78,47,Elevated
+CARD-2025-0005,Michael Davis,654 Maple Dr,71,Male,2025-10-28,Doctor,+12345678901238,88,58,30,Hypotension
+CARD-2025-0006,Linda Garcia,987 Cedar Ln,55,Female,2025-10-28,Accountant,+12345678901239,142,92,50,Stage 2 Hypertension
+CARD-2025-0007,James Martinez,147 Birch Ct,42,Male,2025-10-27,Lawyer,+12345678901240,115,72,43,Normal
+CARD-2025-0008,Barbara Rodriguez,258 Spruce Way,60,Female,2025-10-27,Manager,+12345678901241,132,85,47,Stage 1 Hypertension
+CARD-2025-0009,David Wilson,369 Ash Blvd,48,Male,2025-10-26,Salesman,+12345678901242,128,76,52,Elevated
+CARD-2025-0010,Susan Anderson,741 Willow Pl,65,Female,2025-10-26,Librarian,+12345678901243,185,122,63,Hypertensive Crisis
